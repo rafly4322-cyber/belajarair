@@ -1,0 +1,330 @@
+/* Custom CSS untuk Kuis Interaktif */
+
+/* Animasi untuk transisi yang smooth */
+* {
+    transition: all 0.3s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Animasi untuk option buttons */
+.option-btn {
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.option-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.option-btn.selected {
+    border-color: #3b82f6;
+    background-color: #dbeafe;
+}
+
+.option-btn.correct {
+    border-color: #10b981;
+    background-color: #d1fae5;
+}
+
+.option-btn.incorrect {
+    border-color: #ef4444;
+    background-color: #fee2e2;
+}
+
+/* Animasi untuk progress bar */
+#progressBar {
+    transition: width 0.5s ease-in-out;
+}
+
+/* Animasi untuk score display */
+.score-animation {
+    animation: scoreCount 1.5s ease-out;
+}
+
+@keyframes scoreCount {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Animasi untuk leaderboard entries */
+.leaderboard-entry {
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Hover effect untuk leaderboard entries */
+.leaderboard-entry:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom styling untuk form inputs */
+input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Responsive design untuk mobile */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .text-4xl {
+        font-size: 2rem;
+    }
+    
+    .text-3xl {
+        font-size: 1.875rem;
+    }
+    
+    .p-8 {
+        padding: 1.5rem;
+    }
+    
+    .space-x-4 > * + * {
+        margin-left: 0.5rem;
+    }
+    
+    .space-y-4 > * + * {
+        margin-top: 0.5rem;
+    }
+}
+
+/* Animasi untuk loading spinner */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+/* Custom styling untuk notification toast */
+.toast-success {
+    background-color: #10b981;
+}
+
+.toast-error {
+    background-color: #ef4444;
+}
+
+.toast-info {
+    background-color: #3b82f6;
+}
+
+/* Animasi untuk toast notification */
+.toast-enter {
+    animation: toastSlideIn 0.3s ease-out;
+}
+
+@keyframes toastSlideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Styling untuk disabled buttons */
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* Custom gradient untuk background */
+.bg-gradient-quiz {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Background watermark logo UNRAM di tengah halaman */
+body {
+    position: relative;
+    background-color: #f0f4ff; /* warna biru muda seperti sebelumnya */
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;   /* atur ukuran sesuai kebutuhan */
+    height: 500px;
+    background: url('assets/images/logo-unram.png') no-repeat center center;
+    background-size: contain;
+    opacity: 0.12;   /* transparan lembut */
+    z-index: -1;     /* di belakang semua elemen */
+    pointer-events: none; /* supaya tidak menghalangi klik input */
+}
+
+/* Pastikan semua konten berada di atas watermark */
+.container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Alternatif: Logo di kiri atas form */
+.logo-top-left {
+    background-position: top left;
+}
+
+/* Alternatif: Logo di tengah form (watermark style) */
+.logo-watermark {
+    background-size: 200px 200px;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.1;
+}
+
+/* Logo di header */
+.header-logo {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 80px;
+    height: 80px;
+    background-image: url('assets/images/logo-unram.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 10;
+}
+
+/* Responsive logo untuk mobile */
+@media (max-width: 768px) {
+    /* Watermark logo responsif untuk mobile */
+    body::before {
+        width: 300px;
+        height: 300px;
+        opacity: 0.10;
+    }
+    
+    .header-logo {
+        width: 60px;
+        height: 60px;
+        top: 15px;
+        right: 15px;
+    }
+    
+    .logo-watermark {
+        background-size: 200px auto;
+    }
+}
+
+/* Responsive untuk tablet */
+@media (max-width: 1024px) and (min-width: 769px) {
+    body::before {
+        width: 400px;
+        height: 400px;
+        opacity: 0.11;
+    }
+}
+
+/* Styling untuk question counter */
+.question-counter {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: bold;
+}
+
+/* Hover effects untuk action buttons */
+.action-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.action-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.action-btn:hover::before {
+    left: 100%;
+}
+
+/* Custom styling untuk leaderboard ranks */
+.rank-1 {
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    color: #92400e;
+}
+
+.rank-2 {
+    background: linear-gradient(135deg, #c0c0c0, #e5e7eb);
+    color: #374151;
+}
+
+.rank-3 {
+    background: linear-gradient(135deg, #cd7f32, #fbbf24);
+    color: #92400e;
+}
+
+/* Responsive grid untuk leaderboard */
+@media (max-width: 640px) {
+    .leaderboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 641px) {
+    .leaderboard-grid {
+        grid-template-columns: 60px 1fr 80px;
+    }
+}
